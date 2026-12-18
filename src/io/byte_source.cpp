@@ -1,6 +1,5 @@
 #include "byte_source.hpp"
 #include <filesystem>
-#include <stdexcept>
 #include "error_handling/error_handling.hpp"
 
 Byte_source::Byte_source(const std::filesystem::path &input_stream_path) {
