@@ -1,5 +1,8 @@
 add_library(pdf_engine STATIC
         io/byte_source.cpp
+        io/error_handling/error_handling.cpp
+        parser/lexer.cpp
+        parser/helpers/lexer.cpp
 )
 
 target_include_directories(pdf_engine
