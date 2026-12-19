@@ -66,27 +66,30 @@ Token Lexer::next_token() {
     if (!c) return { .kind = TokenKind::EndOfInput, .lexeme = {} };
     
     switch (*c) {
-        case '[':
-            return { .kind = TokenKind::ArrayStart, .lexeme = next_lexeme(start_cursor) };
-        case ']':
-            return { .kind = TokenKind::ArrayEnd, .lexeme = next_lexeme(start_cursor) };
+        case '[': return { .kind = TokenKind::ArrayStart, .lexeme = next_lexeme(start_cursor) };
+        case ']': return { .kind = TokenKind::ArrayEnd, .lexeme = next_lexeme(start_cursor) };
         case '>':
             if (peek() != '>') return { .kind = TokenKind::Unknown, .lexeme = next_lexeme(start_cursor) };
             advance();
             return { .kind = TokenKind::DictEnd, .lexeme = next_lexeme(start_cursor) };
+
         case '<':
             if (peek() != '<') return { .kind = TokenKind::Unknown, .lexeme = next_lexeme(start_cursor) };
             advance();
             return { .kind = TokenKind::DictStart, .lexeme = next_lexeme(start_cursor) };
+
         case '/':
             consume_while_regular();
             return { .kind = TokenKind::Name, .lexeme = next_lexeme(start_cursor) };
+
         default:
             consume_while_regular();
             const auto lexeme = next_lexeme(start_cursor);
+
             if (std::ranges::all_of(lexeme, is_number)) {
                 return { .kind = TokenKind::Number, .lexeme = lexeme };
             }
-            return { .kind = TokenKind::Keyword, .lexeme = next_lexeme(start_cursor) };
+
+            return { .kind = TokenKind::Keyword, .lexeme = lexeme };
     }
 }
